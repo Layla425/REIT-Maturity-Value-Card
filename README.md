@@ -1,5 +1,5 @@
 REIT Maturity Value Card
-
+ 
 A concept demo that shows what an investor actually earns from a concession-based public REIT in China (such as a toll-road REIT) when buying at today's price and holding until the concession expires. Every figure carries a label explaining how it is measured.
 
 Concept demo only. Not an official product of any institution. Not investment advice.
