@@ -1,45 +1,35 @@
-REIT Maturity Value Card
- 
-A concept demo that shows what an investor actually earns from a concession-based public REIT in China (such as a toll-road REIT) when buying at today's price and holding until the concession expires. Every figure carries a label explaining how it is measured.
+REIT 到期价值卡
+English
 
-Concept demo only. Not an official product of any institution. Not investment advice.
+一个概念演示：为特许经营权类公募 REIT（如高速公路 REIT）计算按现价买入并持有到期的隐含年化回报，并给每个数字标注口径。
 
-The problem
-Toll-road REITs often show distribution yields of around 9%, which look attractive. But when the toll concession expires, the asset is worth nothing, so part of every distribution is really a return of the investor's own capital. Investors who look only at the distribution yield can easily overestimate their return.
+概念演示，非任何机构官方产品，不构成投资建议。
 
-This tool answers one question: if I buy at today's price and hold to maturity, what is my real annual return after the return of capital?
+解决的问题
+高速公路等特许经营权类 REIT 的分派率看起来很高，但收费权到期后资产价值归零，每次分派中包含本金返还。只看分派率，投资者容易误以为是高收益。本工具回答一个问题：按现价买入并持有到期，扣除还本后真正能赚多少？
 
-Features
-Presets for two listed toll-road REITs (180202 and 180203), plus custom input for any concession-based REIT
-Two sliders for distribution growth rate and required return, with results updating instantly
-Outputs: remaining years, total remaining distributions, present value of distributions, and the implied annual return (IRR) with a plain-language verdict
-A measurement label under every figure
-A year-by-year calculation table that can be copied straight into Excel
-How it works
-Remaining years T = (expiry date − today) ÷ 365.25
-Distribution in year k = annualized distributable amount per unit × (1 + growth rate)^k × weight, where the final partial year is weighted by the fraction remaining
-Present value = Σ distribution in year k ÷ (1 + required return)^k
-Implied return (IRR): the discount rate at which the present value equals the current price, found by bisection
-Simplifying assumptions: distributions are annual; the asset is worth zero at expiry; no unit issuance, concession extension, taxes or timing differences in payouts.
+功能
+预置华夏越秀高速 REIT（180202）、招商高速公路 REIT（180203），也可自定义输入
+拖动分派年增速、要求回报率两个滑块，实时计算
+输出：剩余年限、剩余分派合计、剩余分派现值、隐含年化回报率（IRR）及判断
+每个数字附口径标签
+逐年计算表，可一键复制到 Excel
+计算原理
+剩余年限 T =（到期日 − 今天）÷ 365.25
+第 k 年分派 = 年化单位可供分配金额 ×（1 + 增速）^k × 计入比例（最后不满一年按比例计入）
+现值 = Σ 第 k 年分派 ÷（1 + 要求回报率）^k
+隐含回报率：用二分法求使现值等于现价的折现率
+简化假设：分派按年计；到期价值为零；不考虑扩募、收费期延长、税费与分派时点差异。
 
-Example
-For the first preset (price 4.09 per unit, 1% growth, 7% required return), about 9.97 years remain. Total remaining distributions come to about 4.38 per unit, the present value at 7% is about 3.06, and the implied return is about 1.3%, far below the roughly 9% distribution yield.
+运行方式
+单个 HTML 文件，无需安装或构建。用浏览器直接打开 index.html 即可。
 
-Running it
-A single HTML file with no installation or build step. Open index.html in any modern browser.
+技术：原生 HTML、CSS、JavaScript，无框架依赖；字体来自 Google Fonts。
 
-Built with plain HTML, CSS and JavaScript and no framework dependencies; fonts load from Google Fonts.
+数据来源
+华夏越秀高速 REIT：到期日见基金季度报告；单位可供分配金额取 2026 年前三季度累计 0.3111 元按天数年化；现价 4.09 元为 2026-12-18 收盘价，使用前请核对。
+招商高速公路 REIT：单位可供分配金额取 2026 年前三季度累计 0.4848 元按天数年化；现价 7.23 元由三季度数据反推，约为 9 月末价格。
+背景
+本项目源自作者的《金融 App AI 功能竞品分析》：实测三款金融 App 的 AI 助手后，针对“口径标注”“特许经营权类 REIT 分析”“数据导出”三条改进建议制作的原型。
 
-To view it in Google Colab, upload index.html and run:
-
-PYTHON
-复制
-from IPython.display import HTML, display
-display(HTML(open("index.html", encoding="utf-8").read()))
-Data sources
-Preset 1 (180202): expiry date from the fund's quarterly report; distributable amount per unit of 0.3111 for the first three quarters of 2026, annualized by day count; price of 4.09 is the closing price on 2026-12-18 and should be verified before use.
-Preset 2 (180203): distributable amount per unit of 0.4848 for the first three quarters of 2026, annualized by day count; price of 7.23 is implied from third-quarter data and reflects roughly the end of September, not the latest close.
-Background
-This project grew out of the author's competitive analysis of AI assistants in Chinese finance apps. After testing three products on the same research tasks, the author proposed three improvements: labelling how each figure is measured, a dedicated analysis card for concession-based REITs, and data export. This demo is a working prototype of all three.
-
-Author: Ling Yuxiang
+作者：凌雨翔
